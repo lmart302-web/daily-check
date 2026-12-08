@@ -7,7 +7,7 @@ service cloud.firestore {
       allow read: if true;
       allow write: if day.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
         && request.resource.data.keys().hasOnly(
-          ['lunch','snack','ml','mp','mn','water','urine','stool','startle','note']);
+          ['lunch','snack','ml','mp','meds','mn','water','urine','stool','startle','note']);
     }
     // TODO(보안 강화 시): 아래처럼 로그인한 제공인력만 쓰기 허용
     // allow write: if request.auth != null && request.auth.token.email in ['staff@example.com'];

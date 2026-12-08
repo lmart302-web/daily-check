@@ -23,6 +23,10 @@ label.chk input{width:18px;height:18px}
 .row input[type=time]{width:auto;min-width:132px;flex:none;padding:4px 2px}
 .row input[type=text]{min-width:0;flex:1}
 .row button{padding:2px 7px}
+.med{display:flex;gap:6px;align-items:center;margin-top:4px}
+.med input[type=checkbox]{width:20px;height:20px;flex:none}
+.med input[type=text]{min-width:0;flex:1}
+.med button{padding:2px 7px}
 .big{font-size:22px;font-weight:700}
 .big.sm{font-size:16px;margin-left:4px}
 .btns{display:flex;gap:4px;flex-wrap:wrap;margin-top:4px}
