@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>정보나님의 하루 체크</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>정보나님의 하루 체크</h1>
+    <div class="date noprint">
+      <button id="prev" aria-label="전날">◀</button>
+      <input type="date" id="d">
+      <button id="next" aria-label="다음날">▶</button>
+      <button id="today">오늘</button>
+    </div>
+    <div id="dl" class="dl"></div>
+    <div id="st" class="st"></div>
+  </header>
+
+  <section><h2>점심식사</h2><textarea id="lunch" placeholder="예) 군만두, 연근조림"></textarea></section>
+  <section><h2>간식</h2><textarea id="snack" class="short" placeholder="간식 내용"></textarea></section>
+
+  <section><h2>투약</h2>
+    <label class="chk"><input type="checkbox" id="ml"> 점심: 한약, 한방환</label>
+    <label class="chk"><input type="checkbox" id="mp"> 오후: 신경과약</label>
+    <input type="text" id="mn" placeholder="비고 (예: 보습로션 도포)">
+  </section>
+
+  <section><h2>수분섭취</h2>
+    <div><span class="big" id="wv">0</span> cc</div>
+    <div class="btns noprint">
+      <button data-w="100">+100</button><button data-w="200">+200</button>
+      <button data-w="-100">−100</button><button id="wr">0으로</button>
+    </div>
+  </section>
+
+  <section><h2>배변시간</h2>
+    <div class="grid">
+      <div><b>소변</b><div id="u"></div><button class="noprint mt" data-add="urine">+ 지금 기록</button></div>
+      <div><b>대변</b><div id="s"></div><button class="noprint mt" data-add="stool">+ 지금 기록</button></div>
+    </div>
+  </section>
+
+  <section><h2>놀람</h2>
+    <div><span class="big" id="sv">0</span> 회</div>
+    <div id="n"></div>
+    <button class="noprint mt" data-add="startle">+ 지금 기록</button>
+  </section>
+
+  <section><h2>기타</h2><textarea id="note" placeholder="전달사항, 관찰 요청 등"></textarea></section>
+
+  <p class="noprint center"><button id="pr">인쇄 / PDF</button></p>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
