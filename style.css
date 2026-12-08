@@ -20,14 +20,15 @@ textarea{min-height:52px;resize:vertical}
 label.chk{display:flex;gap:6px;align-items:center;padding:2px 0}
 label.chk input{width:18px;height:18px}
 .row{display:flex;gap:4px;margin-top:4px;align-items:center}
-.row input[type=time]{width:96px;flex:none}
+.row input[type=time]{width:auto;min-width:132px;flex:none;padding:4px 2px}
+.row input[type=text]{min-width:0;flex:1}
 .row button{padding:2px 7px}
 .big{font-size:22px;font-weight:700}
 .big.sm{font-size:16px;margin-left:4px}
 .btns{display:flex;gap:4px;flex-wrap:wrap;margin-top:4px}
 .mt{margin-top:4px}
 .center{text-align:center;margin:8px 0}
-@media (max-width:480px){.cols{grid-template-columns:1fr}.cols.in{grid-template-columns:1fr 1fr}}
+@media (max-width:480px){.cols,.cols.in{grid-template-columns:1fr}}
 
 @page{size:A4;margin:10mm}
 @media print{
