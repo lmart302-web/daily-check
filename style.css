@@ -1,5 +1,5 @@
-:root{--bg:#faf6f1;--card:#fff;--ink:#222;--sub:#6b625a;--line:#e3d8cc;--head:#f8d9c4;--acc:#d9531e}
-@media (prefers-color-scheme:dark){:root{--bg:#1b1815;--card:#26221e;--ink:#f1ebe4;--sub:#a99d91;--line:#3b342d;--head:#4a3123;--acc:#ff8a5c}}
+:root{--bg:#faf6f1;--card:#fff;--ink:#222;--sub:#6b625a;--line:#e3d8cc;--head:#f8d9c4;--acc:#c2410c;--onacc:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#1b1815;--card:#26221e;--ink:#f1ebe4;--sub:#a99d91;--line:#3b342d;--head:#4a3123;--acc:#ff8a5c;--onacc:#1b1815}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.4 "Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif}
 main{max-width:720px;margin:0 auto;padding:8px}
@@ -44,4 +44,36 @@ label.chk input{width:18px;height:18px}
   textarea,input{border:none!important;background:transparent!important;padding:0!important;resize:none}
   textarea{min-height:14mm}
   .row input[type=time]{width:auto}
+}
+
+/* 화면(폰·PC) 전용: 큰 글씨, 큰 버튼. 인쇄는 위의 컴팩트 설정을 그대로 사용 */
+@media screen{
+  body{font-size:18px;line-height:1.5}
+  main{padding:12px}
+  header{padding:14px;border-radius:14px}
+  h1{font-size:26px}
+  .dl{font-size:21px;font-weight:700;margin-top:8px}
+  .date{gap:8px;margin-top:10px}
+  .date input{font-size:18px;padding:8px}
+  .st{font-size:15px;margin-top:6px}
+  button{font-size:18px;min-height:48px;padding:8px 16px;border-radius:10px;border-width:2px}
+  .cols{gap:12px;margin-top:12px}
+  section{padding:14px;border-radius:14px;border-width:2px}
+  h2{font-size:22px;margin-bottom:8px}
+  textarea,input[type=text],input[type=time]{font-size:18px;padding:10px;border-radius:10px;border-width:2px}
+  textarea{min-height:96px}
+  .med{gap:10px;margin-top:8px}
+  .med input[type=checkbox]{width:32px;height:32px}
+  .med button,.row button{padding:8px 14px}
+  .row{gap:8px;margin-top:8px;flex-wrap:wrap}
+  .row input[type=time]{min-width:150px}
+  .row input[type=text]{flex:1 1 140px}
+  .big{font-size:38px}
+  .big.sm{font-size:26px}
+  .btns{gap:8px;margin-top:8px}
+  .btns button{flex:1 1 70px}
+  .mt{margin-top:8px}
+  button.mt{width:100%}
+  .btns button,button.mt{background:var(--acc);color:var(--onacc);border-color:var(--acc);font-weight:700}
+  #pr{width:100%;background:var(--card);color:var(--ink);border-color:var(--line)}
 }

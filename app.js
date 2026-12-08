@@ -140,7 +140,6 @@ $("prev").onclick = () => shift(-1);
 $("next").onclick = () => shift(1);
 $("today").onclick = () => go(iso(new Date()));
 $("d").onchange = (e) => e.target.value && go(e.target.value);
-$("pr").onclick = () => window.print();
 
 // Firebase 초기화 (설정 전이면 로컬 저장으로 동작)
 async function init() {
