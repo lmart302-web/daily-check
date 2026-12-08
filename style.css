@@ -1,28 +1,42 @@
 :root{--bg:#faf6f1;--card:#fff;--ink:#222;--sub:#6b625a;--line:#e3d8cc;--head:#f8d9c4;--acc:#d9531e}
 @media (prefers-color-scheme:dark){:root{--bg:#1b1815;--card:#26221e;--ink:#f1ebe4;--sub:#a99d91;--line:#3b342d;--head:#4a3123;--acc:#ff8a5c}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif}
-main{max-width:640px;margin:0 auto;padding:12px}
-header{background:var(--head);border-radius:14px;padding:14px;text-align:center}
-h1{margin:0;font-size:22px}
-.date{display:flex;gap:8px;justify-content:center;align-items:center;margin-top:8px}
-.date input{font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
-.dl{font-size:16px;margin-top:6px}
-.st{font-size:13px;color:var(--sub);margin-top:6px}
-button{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:6px 12px;cursor:pointer}
-section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:10px}
-h2{margin:0 0 8px;font-size:16px;color:var(--acc)}
-textarea,input[type=text],input[type=time]{width:100%;font:inherit;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
-textarea{min-height:80px;resize:vertical}
-textarea.short{min-height:56px}
-label.chk{display:flex;gap:8px;align-items:center;padding:6px 0}
-label.chk input{width:22px;height:22px}
-.row{display:flex;gap:6px;margin-top:6px;align-items:center}
-.row input[type=time]{width:120px;flex:none}
-.big{font-size:28px;font-weight:700}
-.btns{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-@media (max-width:480px){.grid{grid-template-columns:1fr}}
-.mt{margin-top:6px}
-.center{text-align:center}
-@media print{.noprint,button{display:none!important}body{background:#fff;color:#000}section{break-inside:avoid}}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.4 "Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif}
+main{max-width:720px;margin:0 auto;padding:8px}
+header{background:var(--head);border-radius:10px;padding:8px 10px;text-align:center}
+h1{margin:0;font-size:18px}
+.date{display:flex;gap:6px;justify-content:center;align-items:center;margin-top:6px}
+.date input{font:inherit;padding:3px 6px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}
+.dl{margin-top:4px}
+.st{font-size:12px;color:var(--sub);margin-top:2px}
+button{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:6px;padding:3px 9px;cursor:pointer}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
+.cols.in{margin-top:0}
+.full{grid-column:1/-1}
+section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px}
+h2{margin:0 0 4px;font-size:14px;color:var(--acc)}
+textarea,input[type=text],input[type=time]{width:100%;font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+textarea{min-height:52px;resize:vertical}
+label.chk{display:flex;gap:6px;align-items:center;padding:2px 0}
+label.chk input{width:18px;height:18px}
+.row{display:flex;gap:4px;margin-top:4px;align-items:center}
+.row input[type=time]{width:96px;flex:none}
+.row button{padding:2px 7px}
+.big{font-size:22px;font-weight:700}
+.big.sm{font-size:16px;margin-left:4px}
+.btns{display:flex;gap:4px;flex-wrap:wrap;margin-top:4px}
+.mt{margin-top:4px}
+.center{text-align:center;margin:8px 0}
+@media (max-width:480px){.cols{grid-template-columns:1fr}.cols.in{grid-template-columns:1fr 1fr}}
+
+@page{size:A4;margin:10mm}
+@media print{
+  .noprint,button{display:none!important}
+  body{background:#fff;color:#000;font-size:11pt}
+  main{max-width:none;padding:0}
+  .cols,.cols.in{grid-template-columns:1fr 1fr!important;gap:4mm}
+  section{break-inside:avoid;border-color:#999}
+  textarea,input{border:none!important;background:transparent!important;padding:0!important;resize:none}
+  textarea{min-height:14mm}
+  .row input[type=time]{width:auto}
+}
