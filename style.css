@@ -46,34 +46,46 @@ label.chk input{width:18px;height:18px}
   .row input[type=time]{width:auto}
 }
 
-/* 화면(폰·PC) 전용: 큰 글씨, 큰 버튼. 인쇄는 위의 컴팩트 설정을 그대로 사용 */
+/* 화면(폰·PC) 전용: 한 화면에 많이 들어오도록 컴팩트하되 읽기 편한 크기. 인쇄는 위 설정 사용 */
+.hd{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.hd h2{margin:0}
 @media screen{
-  body{font-size:18px;line-height:1.5}
-  main{padding:12px}
-  header{padding:14px;border-radius:14px}
-  h1{font-size:26px}
-  .dl{font-size:21px;font-weight:700;margin-top:8px}
-  .date{gap:8px;margin-top:10px}
-  .date input{font-size:18px;padding:8px}
-  .st{font-size:15px;margin-top:6px}
-  button{font-size:18px;min-height:48px;padding:8px 16px;border-radius:10px;border-width:2px}
-  .cols{gap:12px;margin-top:12px}
-  section{padding:14px;border-radius:14px;border-width:2px}
-  h2{font-size:22px;margin-bottom:8px}
-  textarea,input[type=text],input[type=time]{font-size:18px;padding:10px;border-radius:10px;border-width:2px}
-  textarea{min-height:96px}
-  .med{gap:10px;margin-top:8px}
-  .med input[type=checkbox]{width:32px;height:32px}
-  .med button,.row button{padding:8px 14px}
-  .row{gap:8px;margin-top:8px;flex-wrap:wrap}
-  .row input[type=time]{min-width:150px}
-  .row input[type=text]{flex:1 1 140px}
-  .big{font-size:38px}
-  .big.sm{font-size:26px}
-  .btns{gap:8px;margin-top:8px}
-  .btns button{flex:1 1 70px}
-  .mt{margin-top:8px}
-  button.mt{width:100%}
-  .btns button,button.mt{background:var(--acc);color:var(--onacc);border-color:var(--acc);font-weight:700}
-  #pr{width:100%;background:var(--card);color:var(--ink);border-color:var(--line)}
+  body{font-size:16px;line-height:1.35}
+  main{padding:8px}
+  header{padding:8px 10px;border-radius:12px}
+  .top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+  h1{font-size:18px}
+  .st{font-size:12px;text-align:right}
+  .date{gap:6px;margin-top:6px}
+  .date input{flex:1;min-width:0;font-size:17px;padding:6px;text-align:center;font-weight:700}
+  .dl{display:none}
+  button{font-size:16px;min-height:40px;padding:4px 12px;border-radius:10px;border-width:1.5px}
+  .cols{gap:8px;margin-top:8px}
+  .w{grid-column:1/-1}
+  section{padding:8px 10px;border-radius:12px}
+  h2{font-size:16px;margin-bottom:4px;font-weight:800}
+  textarea,input[type=text],input[type=time]{font-size:16px;padding:6px 8px;border-radius:8px;border-width:1.5px}
+  textarea{min-height:56px}
+  .hd button{min-height:36px;padding:2px 12px}
+  .med{gap:8px;margin-top:6px}
+  .med input[type=checkbox]{width:26px;height:26px}
+  .med button,.row button{min-height:36px;padding:2px 10px}
+  #mn{margin-top:6px}
+  .row{gap:6px;margin-top:6px;flex-wrap:wrap}
+  .row input[type=time]{min-width:112px;order:1}
+  .row input[type=text]{flex:1 1 100px;order:2}
+  .row button{order:3}
+  .cols.in{gap:8px}
+  .cols.in .row input[type=time]{flex:1}
+  .cols.in .row button{order:2}
+  .cols.in .row input[type=text]{order:3;flex:1 1 100%}
+  .inl{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .inl h2{margin:0}
+  .inl .big{margin-left:auto}
+  .inl .unit{font-size:14px}
+  .inl .btns{width:100%;margin:2px 0 0;display:flex;gap:6px}
+  .big{font-size:26px;line-height:1}
+  .big.sm{font-size:20px}
+  .btns button{flex:1}
+  .hd button,.btns button{background:var(--acc);color:var(--onacc);border-color:var(--acc);font-weight:700}
 }

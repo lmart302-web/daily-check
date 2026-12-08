@@ -134,7 +134,6 @@ const shift = (n) => go(addDays(date, n));
 });
 $("addMed").onclick = () => { S.meds.push({ n: "", d: false }); save(); render(); };
 document.querySelectorAll("[data-w]").forEach((b) => (b.onclick = () => { S.water = Math.max(0, S.water + Number(b.dataset.w)); save(); render(); }));
-$("wr").onclick = () => { S.water = 0; save(); render(); };
 document.querySelectorAll("[data-add]").forEach((b) => (b.onclick = () => { S[b.dataset.add].push({ t: nowT(), m: "" }); save(); render(); }));
 $("prev").onclick = () => shift(-1);
 $("next").onclick = () => shift(1);
