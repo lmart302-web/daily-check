@@ -1,5 +1,6 @@
-:root{--bg:#faf6f1;--card:#fff;--ink:#222;--sub:#6b625a;--line:#e3d8cc;--head:#f8d9c4;--acc:#c2410c;--onacc:#fff}
-@media (prefers-color-scheme:dark){:root{--bg:#1b1815;--card:#26221e;--ink:#f1ebe4;--sub:#a99d91;--line:#3b342d;--head:#4a3123;--acc:#ff8a5c;--onacc:#1b1815}}
+/* 색상: 눈이 편한 옅은 톤 */
+:root{--bg:#fdfaf6;--card:#fff;--ink:#35312c;--sub:#7a7066;--line:#ece3d9;--head:#fbe9dc;--acc:#b4532a;--btn:#fbe3d3;--btnink:#8a3412;--btnline:#f2c9b1}
+@media (prefers-color-scheme:dark){:root{--bg:#1c1a18;--card:#262320;--ink:#eae4dd;--sub:#a79c91;--line:#3a342e;--head:#3a2c23;--acc:#f0a07c;--btn:#4a3428;--btnink:#ffd9c4;--btnline:#5e4332}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.4 "Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif}
 main{max-width:720px;margin:0 auto;padding:8px}
@@ -12,6 +13,8 @@ h1{margin:0;font-size:18px}
 button{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:6px;padding:3px 9px;cursor:pointer}
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
 .cols.in{margin-top:0}
+.cols>*{min-width:0}
+.cols.in.ls{grid-template-columns:3fr 2fr!important}
 .full{grid-column:1/-1}
 section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px}
 h2{margin:0 0 4px;font-size:14px;color:var(--acc)}
@@ -75,9 +78,8 @@ label.chk input{width:18px;height:18px}
   .row input[type=text]{flex:1 1 100px;order:2}
   .row button{order:3}
   .cols.in{gap:8px}
-  .cols.in .row input[type=time]{flex:1}
-  .cols.in .row button{order:2}
-  .cols.in .row input[type=text]{order:3;flex:1 1 100%}
+  .cols.in.bb{grid-template-columns:1fr}
+  .bb>div+div{border-top:1px dashed var(--line);padding-top:6px}
   .inl{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
   .inl h2{margin:0}
   .inl .big{margin-left:auto}
@@ -88,5 +90,5 @@ label.chk input{width:18px;height:18px}
   .btns button{flex:1}
   .inl .btns button{flex:0 0 auto;min-height:32px;font-size:14px;padding:2px 12px}
   textarea{overflow:hidden;resize:none}
-  .hd button,.btns button{background:var(--acc);color:var(--onacc);border-color:var(--acc);font-weight:700}
+  .hd button,.btns button{background:var(--btn);color:var(--btnink);border-color:var(--btnline);font-weight:700}
 }

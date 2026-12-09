@@ -52,7 +52,7 @@ function render() {
   $("dl").textContent = `${y}년 ${String(m).padStart(2, "0")}월 ${String(d).padStart(2, "0")}일 (${DOW[new Date(y, m - 1, d).getDay()]})`;
   $("d").value = date;
   const set = (id, v) => { if (document.activeElement !== $(id)) $(id).value = v; };
-  set("lunch", S.lunch); set("snack", S.snack); set("mn", S.mn); set("note", S.note);
+ set("lunch", S.lunch); set("snack", S.snack); set("note", S.note);
   $("wv").textContent = S.water; $("sv").textContent = S.startle.length;
   fitAll();
   meds(); list("u", "urine"); list("s", "stool"); list("n", "startle");
@@ -132,7 +132,7 @@ function go(ds) { date = ds; history.replaceState(null, "", "#" + ds); load(); }
 const shift = (n) => go(addDays(date, n));
 
 // 입력 이벤트
-[["lunch", "lunch"], ["snack", "snack"], ["mn", "mn"], ["note", "note"]].forEach(([id, key]) => {
+[["lunch", "lunch"], ["snack", "snack"], ["note", "note"]].forEach(([id, key]) => {
   $(id).oninput = (e) => { S[key] = e.target.value; if (e.target.tagName === "TEXTAREA") fit(e.target); save(); };
 });
 $("addMed").onclick = () => { S.meds.push({ n: "", d: false }); save(); render(); };
