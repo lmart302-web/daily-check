@@ -21,8 +21,10 @@
   </header>
 
   <div class="cols">
-    <section><h2>점심식사</h2><textarea id="lunch" placeholder="점심 메뉴"></textarea></section>
-    <section><h2>간식</h2><textarea id="snack" placeholder="간식"></textarea></section>
+    <section class="full"><div class="cols in">
+      <div><h2>점심식사</h2><textarea id="lunch" placeholder="점심 메뉴"></textarea></div>
+      <div><h2>간식</h2><textarea id="snack" placeholder="간식"></textarea></div>
+    </div></section>
 
     <section class="w"><div class="hd"><h2>투약</h2><button class="noprint" id="addMed">+ 약 추가</button></div>
       <div id="meds"></div>
@@ -45,7 +47,7 @@
       <div id="n"></div>
     </section>
 
-    <section class="w"><h2>기타</h2><textarea id="note" placeholder="전달사항, 관찰 요청 등"></textarea></section>
+    <section class="w"><h2>기타(전달사항)</h2><textarea id="note" placeholder="전달사항, 관찰 요청 등"></textarea></section>
   </div>
 </main>
 <script type="module" src="app.js"></script>

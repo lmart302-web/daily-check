@@ -11,6 +11,8 @@ let fs = null; // { db, doc, setDoc, getDoc, onSnapshot }
 const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 const addDays = (ds, n) => { const [y, m, d] = ds.split("-").map(Number); return iso(new Date(y, m - 1, d + n)); };
 const nowT = () => { const d = new Date(); return `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`; };
+const fit = (el) => { el.style.height = "auto"; el.style.height = el.scrollHeight + (el.offsetHeight - el.clientHeight) + "px"; };
+const fitAll = () => document.querySelectorAll("textarea").forEach(fit);
 const status = (t) => ($("st").textContent = t);
 
 const lget = (k) => { try { return JSON.parse(localStorage.getItem("dc:" + k)); } catch { return null; } };
@@ -52,6 +54,7 @@ function render() {
   const set = (id, v) => { if (document.activeElement !== $(id)) $(id).value = v; };
   set("lunch", S.lunch); set("snack", S.snack); set("mn", S.mn); set("note", S.note);
   $("wv").textContent = S.water; $("sv").textContent = S.startle.length;
+  fitAll();
   meds(); list("u", "urine"); list("s", "stool"); list("n", "startle");
 }
 
@@ -130,7 +133,7 @@ const shift = (n) => go(addDays(date, n));
 
 // 입력 이벤트
 [["lunch", "lunch"], ["snack", "snack"], ["mn", "mn"], ["note", "note"]].forEach(([id, key]) => {
-  $(id).oninput = (e) => { S[key] = e.target.value; save(); };
+  $(id).oninput = (e) => { S[key] = e.target.value; if (e.target.tagName === "TEXTAREA") fit(e.target); save(); };
 });
 $("addMed").onclick = () => { S.meds.push({ n: "", d: false }); save(); render(); };
 document.querySelectorAll("[data-w]").forEach((b) => (b.onclick = () => { S.water = Math.max(0, S.water + Number(b.dataset.w)); save(); render(); }));
@@ -153,5 +156,6 @@ async function init() {
   const h = location.hash.slice(1);
   go(/^\d{4}-\d{2}-\d{2}$/.test(h) ? h : iso(new Date()));
 }
+window.addEventListener("resize", fitAll);
 window.addEventListener("hashchange", () => { const x = location.hash.slice(1); if (/^\d{4}-\d{2}-\d{2}$/.test(x) && x !== date) go(x); });
 init();
