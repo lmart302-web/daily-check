@@ -24,11 +24,11 @@ label.chk{display:flex;gap:6px;align-items:center;padding:2px 0}
 label.chk input{width:18px;height:18px}
 .row{display:flex;gap:4px;margin-top:4px;align-items:center}
 .row input[type=time]{width:auto;min-width:132px;flex:none;padding:4px 2px}
-.row input[type=text]{min-width:0;flex:1}
+.row input[type=text],.row textarea{min-width:0;flex:1}
 .row button{padding:2px 7px}
 .med{display:flex;gap:6px;align-items:center;margin-top:4px}
 .med input[type=checkbox]{width:20px;height:20px;flex:none}
-.med input[type=text]{min-width:0;flex:1}
+.med input[type=text],.med textarea{min-width:0;flex:1}
 .med button{padding:2px 7px}
 .big{font-size:22px;font-weight:700}
 .big.sm{font-size:16px;margin-left:4px}
@@ -72,10 +72,9 @@ label.chk input{width:18px;height:18px}
   .med{gap:8px;margin-top:6px}
   .med input[type=checkbox]{width:26px;height:26px}
   .med button,.row button{min-height:36px;padding:2px 10px}
-  #mn{margin-top:6px}
   .row{gap:6px;margin-top:6px;flex-wrap:wrap}
   .row input[type=time]{min-width:112px;order:1}
-  .row input[type=text]{flex:1 1 100px;order:2}
+  .row input[type=text],.row textarea{flex:1 1 100px;order:2}
   .row button{order:3}
   .cols.in{gap:8px}
   .cols.in.bb{grid-template-columns:1fr}
@@ -91,4 +90,12 @@ label.chk input{width:18px;height:18px}
   .inl .btns button{flex:0 0 auto;min-height:32px;font-size:14px;padding:2px 12px}
   textarea{overflow:hidden;resize:none}
   .hd button,.btns button{background:var(--btn);color:var(--btnink);border-color:var(--btnline);font-weight:700}
+  .row textarea,.med textarea{min-height:0;padding:6px 8px;line-height:1.35}
+  .wbox .wrow{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px}
+  .wbox .wn{display:flex;align-items:baseline;gap:4px}
+  .wbox .btns{display:flex;flex-direction:column;gap:6px;margin:0}
+  .wbox .btns button{flex:none;min-width:68px;min-height:36px;font-size:15px;padding:2px 8px}
+  .wbox .btns button[data-w^="-"]{background:var(--card);color:var(--ink);border-color:var(--line)}
+  .wbox .unit{font-size:14px}
+  .cols.in.ls>div+div{border-left:1px dashed var(--line);padding-left:8px}
 }

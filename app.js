@@ -3,7 +3,7 @@ import { firebaseConfig } from "./firebase-config.js";
 const $ = (id) => document.getElementById(id);
 const DOW = ["일", "월", "화", "수", "목", "금", "토"];
 const DEFAULT_MEDS = ["점심 · 한약, 한방환", "오후 · 신경과약"];
-const emptyDay = () => ({ lunch: "", snack: "", meds: [], mn: "", water: 0, urine: [], stool: [], startle: [], note: "" });
+const emptyDay = () => ({ lunch: "", snack: "", meds: [], water: 0, urine: [], stool: [], startle: [], note: "" });
 
 let S = emptyDay(), date = "", timer = null, unsub = null, seeding = false;
 let fs = null; // { db, doc, setDoc, getDoc, onSnapshot }
@@ -52,22 +52,22 @@ function render() {
   $("dl").textContent = `${y}년 ${String(m).padStart(2, "0")}월 ${String(d).padStart(2, "0")}일 (${DOW[new Date(y, m - 1, d).getDay()]})`;
   $("d").value = date;
   const set = (id, v) => { if (document.activeElement !== $(id)) $(id).value = v; };
- set("lunch", S.lunch); set("snack", S.snack); set("note", S.note);
+  set("lunch", S.lunch); set("snack", S.snack); set("note", S.note);
   $("wv").textContent = S.water; $("sv").textContent = S.startle.length;
-  fitAll();
   meds(); list("u", "urine"); list("s", "stool"); list("n", "startle");
+  fitAll();
 }
 
 function meds() {
   const el = $("meds");
-  if (el.contains(document.activeElement) && document.activeElement.tagName === "INPUT" && document.activeElement.type === "text") return;
+  if (el.contains(document.activeElement) && document.activeElement.tagName === "TEXTAREA") return;
   el.textContent = "";
   S.meds.forEach((it, i) => {
     const r = document.createElement("div"); r.className = "med";
     const c = document.createElement("input"); c.type = "checkbox"; c.checked = !!it.d;
     c.onchange = () => { it.d = c.checked; save(); };
-    const t = document.createElement("input"); t.type = "text"; t.value = it.n || ""; t.placeholder = "예) 점심 · 약 이름";
-    t.oninput = () => { it.n = t.value; save(); };
+    const t = document.createElement("textarea"); t.rows = 1; t.value = it.n || ""; t.placeholder = "예) 점심 · 약 이름";
+    t.oninput = () => { it.n = t.value; fit(t); save(); };
     const x = document.createElement("button"); x.textContent = "✕"; x.className = "noprint"; x.setAttribute("aria-label", "약 삭제");
     x.onclick = () => { S.meds.splice(i, 1); save(); render(); };
     r.append(c, t, x); el.appendChild(r);
@@ -76,14 +76,14 @@ function meds() {
 
 function list(box, key) {
   const el = $(box);
-  if (el.contains(document.activeElement) && document.activeElement.tagName === "INPUT") return;
+  if (el.contains(document.activeElement) && ["INPUT", "TEXTAREA"].includes(document.activeElement.tagName)) return;
   el.textContent = "";
   S[key].forEach((it, i) => {
     const r = document.createElement("div"); r.className = "row";
     const t = document.createElement("input"); t.type = "time"; t.value = it.t;
     t.onchange = () => { it.t = t.value; save(); };
-    const m = document.createElement("input"); m.type = "text"; m.value = it.m || ""; m.placeholder = "메모";
-    m.oninput = () => { it.m = m.value; save(); };
+    const m = document.createElement("textarea"); m.rows = 1; m.value = it.m || ""; m.placeholder = "메모";
+    m.oninput = () => { it.m = m.value; fit(m); save(); };
     const x = document.createElement("button"); x.textContent = "✕"; x.className = "noprint"; x.setAttribute("aria-label", "삭제");
     x.onclick = () => { S[key].splice(i, 1); save(); render(); };
     r.append(t, m, x); el.appendChild(r);
